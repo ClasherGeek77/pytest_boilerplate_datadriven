@@ -1,0 +1,16 @@
+# The project's rules (docs/CODE-STYLE.md). Only these messages are on: this is a style gate, not a general linter.
+# Run: ./run_pylint.sh
+[MASTER]
+load-plugins=pylint_plugins
+
+[MESSAGES CONTROL]
+disable=all
+enable=no-conditional-expression,
+       no-lambda,
+       simple-comprehension-only,
+       tests-must-use-fixtures,
+       multiple-statements,
+       line-too-long
+
+[FORMAT]
+max-line-length=120

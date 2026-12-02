@@ -1,0 +1,4 @@
+# What the tests need, plus the style gate (./run_pylint.sh).
+-r requirements.txt
+pylint==3.2.7
+black==24.2.0

@@ -1,0 +1,9 @@
+{
+  "_about": "One row = one GET /api/users?page={page}. 'id' names the run and must be unique. 'expect_count' is how many users are in the page, 'expect_first_id' the id of the first one (null for an empty page), 'expect_total_pages' what the service says it has. The service has 12 users, 6 per page, and answers an empty list for a page past the end instead of an error.",
+  "pages": [
+    {"id": "page 1", "page": 1, "expect_count": 6, "expect_first_id": 1, "expect_total_pages": 2},
+    {"id": "page 2", "page": 2, "expect_count": 6, "expect_first_id": 7, "expect_total_pages": 2},
+    {"id": "page past the end", "page": 3, "expect_count": 0, "expect_first_id": null, "expect_total_pages": 2},
+    {"id": "page far past the end", "page": 99, "expect_count": 0, "expect_first_id": null, "expect_total_pages": 2}
+  ]
+}

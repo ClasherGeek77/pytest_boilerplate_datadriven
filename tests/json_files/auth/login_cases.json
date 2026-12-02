@@ -1,0 +1,13 @@
+{
+  "_about": "One row = one POST to /api/login or /api/register. 'id' names the run and must be unique. 'call' is 'login' or 'register'. 'credentials' is the exact JSON body: a field that is left out of the row is left out of the request. 'expect_status' is the HTTP status. A 200 row has 'expect_token': true (a token the service makes up, so only its presence is checked); a 400 row has 'expect_error', the exact message.",
+  "cases": [
+    {"id": "login ok", "call": "login", "credentials": {"email": "eve.holt@reqres.in", "password": "cityslicka"}, "expect_status": 200, "expect_token": true},
+    {"id": "register ok", "call": "register", "credentials": {"email": "eve.holt@reqres.in", "password": "pistol"}, "expect_status": 200, "expect_token": true},
+    {"id": "login without password", "call": "login", "credentials": {"email": "eve.holt@reqres.in"}, "expect_status": 400, "expect_error": "Missing password"},
+    {"id": "register without password", "call": "register", "credentials": {"email": "eve.holt@reqres.in"}, "expect_status": 400, "expect_error": "Missing password"},
+    {"id": "login without email", "call": "login", "credentials": {"password": "cityslicka"}, "expect_status": 400, "expect_error": "Missing email"},
+    {"id": "login with empty email", "call": "login", "credentials": {"email": "", "password": "cityslicka"}, "expect_status": 400, "expect_error": "Missing email"},
+    {"id": "login with spaces as password", "call": "login", "credentials": {"email": "eve.holt@reqres.in", "password": "   "}, "expect_status": 400, "expect_error": "Missing password"},
+    {"id": "login with an empty body", "call": "login", "credentials": {}, "expect_status": 400, "expect_error": "Missing email"}
+  ]
+}

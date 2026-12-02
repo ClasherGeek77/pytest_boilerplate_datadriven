@@ -1,0 +1,4 @@
+# black, the formatter: one style for every file, so nobody argues about layout. The line length is the one pylint checks too.
+[tool.black]
+line-length = 120
+target-version = ["py38"]

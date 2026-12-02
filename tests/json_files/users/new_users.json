@@ -1,0 +1,11 @@
+{
+  "_about": "One row = one POST /api/users with this name and job. 'id' names the run and must be unique. The service must answer 201 and echo the name and job back unchanged, with an id and a createdAt time it makes up. These rows are about what is sent, so they have no expected values of their own: the answer must equal the row.",
+  "users": [
+    {"id": "plain ascii", "name": "morpheus", "job": "leader"},
+    {"id": "accented letters", "name": "José Müller", "job": "QA lead"},
+    {"id": "quotes and a slash", "name": "Dee \"D\" O'Neil", "job": "dev/ops"},
+    {"id": "emoji in the job", "name": "robot", "job": "tester 🤖"},
+    {"id": "sixty characters", "name": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefgh", "job": "long name"},
+    {"id": "empty job", "name": "no job yet", "job": ""}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_about": "One row = one GET /api/users/{user_id}. 'id' names the run in the pytest report and must be unique. 'user_id' is sent as it is (a number or text). 'expect_status' is the HTTP status. A 200 row also has 'email' and 'first_name' the user must have; a 404 row has neither and must answer an empty body. A new user to look up is a new row, not a new test.",
+  "lookups": [
+    {"id": "first user", "user_id": 1, "expect_status": 200, "email": "george.bluth@reqres.in", "first_name": "George"},
+    {"id": "second user", "user_id": 2, "expect_status": 200, "email": "janet.weaver@reqres.in", "first_name": "Janet"},
+    {"id": "third user", "user_id": 3, "expect_status": 200, "email": "emma.wong@reqres.in", "first_name": "Emma"},
+    {"id": "last user", "user_id": 12, "expect_status": 200, "email": "rachel.howell@reqres.in", "first_name": "Rachel"},
+    {"id": "first id past the end", "user_id": 13, "expect_status": 404},
+    {"id": "far past the end", "user_id": 23, "expect_status": 404},
+    {"id": "not a number", "user_id": "abc", "expect_status": 404}
+  ]
+}
